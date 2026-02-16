@@ -1,0 +1,230 @@
+<!DOCTYPE html><html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>อั่งเปาน่ารัก ๆ สำหรับคุณแฟนนะ 😘❤️</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      text-align: center;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .firework {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      animation: explode 1s ease-out forwards;
+    }
+    @keyframes explode {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(8); opacity: 0; }
+    }
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      color: rgba(255, 0, 100, 0.6);
+      animation: floatUp 6s linear infinite;
+      font-size: 20px;
+      pointer-events: none;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-120vh); opacity: 0; }
+    }
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      max-width: 420px;
+      width: 90%;
+      animation: popIn 0.8s ease;
+      z-index: 2;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    h1 { color: #e60023; margin-bottom: 10px; }
+    p { color: #555; }
+    .envelopes {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin: 20px 0;
+    }
+    .envelope {
+      background: #e60023;
+      color: #fff;
+      border-radius: 10px;
+      padding: 20px 5px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      font-size: 14px;
+      animation: wiggle 2s infinite;
+    }
+    @keyframes wiggle {
+      0%,100% { transform: rotate(0deg); }
+      25% { transform: rotate(2deg); }
+      75% { transform: rotate(-2deg); }
+    }
+    .envelope:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+    .envelope.disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      box-shadow: none;
+      animation: none;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #e60023;
+      font-weight: bold;
+      animation: popIn 0.6s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🧧 อั่งเปาแห่งความรักสำหรับคุณแฟน 🧧</h1>
+    <p>เลือกอั่งเปาได้เพียง <b>1 ซองเท่านั้น</b> นะ 💕</p><div class="envelopes" id="envelopes"></div>
+
+<div class="result" id="result"></div>
+<div id="effect"></div>
+
+  </div>  <script>
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerHTML = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = 14 + Math.random() * 20 + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 600);
+
+    function firework(color, count = 20) {
+      for (let i = 0; i < count; i++) {
+        const fw = document.createElement('div');
+        fw.className = 'firework';
+        fw.style.background = color;
+        fw.style.left = Math.random() * 100 + 'vw';
+        fw.style.top = Math.random() * 100 + 'vh';
+        document.body.appendChild(fw);
+        setTimeout(() => fw.remove(), 1200);
+      }
+    }(color) {
+      for (let i = 0; i < 12; i++) {
+        const fw = document.createElement('div');
+        fw.className = 'firework';
+        fw.style.background = color;
+        fw.style.left = Math.random() * 100 + 'vw';
+        fw.style.top = Math.random() * 100 + 'vh';
+        document.body.appendChild(fw);
+        setTimeout(() => fw.remove(), 1000);
+      }
+    }
+
+    if (localStorage.getItem('Hongbao4')) {
+      document.body.innerHTML = '<h2>💔 อั่งเปานี้ถูกเปิดไปแล้วนะ แบร่🤪</h2><p>แต่ความรักยังเหมือนเดิม ❤️</p>';
+    } else {
+      const rewards = [
+        'ค่ารีเทนเนอร์ 🦷',
+        'เงินสด 500 บาท 💵 + Gift Voucher 🍲 (กินชาบูฟรี 3 ครั้ง)',
+        'ค่ารีเทนเนอร์ 🦷',
+        'เงินสด 2,000 บาท 💰',
+        'ชุดใส่ไปเที่ยว 👗👕 ได้กี่ชุดก็ได้ (ไม่เกิน 1,550 บาท)'
+      ];
+
+      const shuffled = rewards.sort(() => Math.random() - 0.5);
+      const envelopesDiv = document.getElementById('envelopes');
+      const resultDiv = document.getElementById('result');
+      let opened = false;
+
+      shuffled.forEach((amount, index) => {
+        const div = document.createElement('div');
+        div.className = 'envelope';
+        div.innerHTML = 'อั่งเปา<br>ซองที่ ' + (index + 1);
+
+        div.onclick = () => {
+          if (opened) return;
+          opened = true;
+          localStorage.setItem('Hongbao4', 'true');
+
+          resultDiv.innerHTML = '💓 กำลังเปิดอั่งเปาให้หงษ์... 💓';
+
+          let countdown = 3;
+          const timer = setInterval(() => {
+            resultDiv.innerHTML = '💓 กำลังเปิดอั่งเปาให้หงษ์... ' + countdown + ' 💓';
+            countdown--;
+            if (countdown < 0) {
+              clearInterval(timer);
+          if (opened) return;
+          opened = true;
+          localStorage.setItem('Hongbao4', 'true');
+
+          let bg = '';
+          let message = '';
+          let color = '#ff4d4d';
+
+          if (amount.includes('2,000')) {
+            bg = 'radial-gradient(circle, #ffd700, #ff8c00)';
+            message = '✨ ว้าวมาก! รางวัลใหญ่แห่งความรัก ✨';
+            color = '#ffd700';
+            firework(color);
+            firework(color);
+          } else if (amount.includes('500')) {
+            bg = 'linear-gradient(135deg, #a1ffce, #faffd1)';
+            message = '🍲 มีทั้งเงินทั้งชาบู อิ่มใจแน่นอน 🍲';
+            color = '#00c853';
+            firework(color);
+          } else if (amount.includes('เที่ยว')) {
+            bg = 'linear-gradient(135deg, #fbc2eb, #a6c1ee)';
+            message = '👗 เลือกชุดสวย ๆ ใส่ไปเที่ยวกับเค้านะ 👕';
+            color = '#ff69b4';
+            firework(color);
+          } else {
+            bg = 'linear-gradient(135deg, #ffecd2, #fcb69f)';
+            message = '🦷 รีเทนเนอร์หักหรอ เท่าไหร่เค้าออกให้เอง😘 🦷';
+            color = '#ffffff';
+            firework(color);
+          }
+
+          document.body.style.background = bg;
+
+          firework(color, 40);
+          setTimeout(() => firework(color, 30), 500);
+
+          resultDiv.innerHTML = `🎉 หงษ์ได้อั่งเปา <br><span style="font-size:20px">${amount}</span><br><br><b>${message}</b><br><br><span style="font-size:14px;color:#ff4d6d">เค้าตั้งใจทำให้หงษ์นะ 💕</span><br><br><button id="revealBtn">ดูเฉลยทั้งหมด</button>`; <br><span style="font-size:20px">${amount}</span><br><br><b>${message}</b><br><br><button id="revealBtn">ดูเฉลยทั้งหมด</button>`;
+
+          document.getElementById('revealBtn').onclick = () => {
+            document.getElementById('revealBtn').remove();
+            resultDiv.innerHTML += `<div style="margin-top:15px;font-size:14px;color:#555;text-align:left">
+            <b>🎁 เฉลยอั่งเปาทุกซอง</b><br>
+            1️⃣ ค่ารีเทนเนอร์ 🦷<br>
+            2️⃣ เงินสด 500 บาท + Gift Voucher ชาบูฟรี 3 ครั้ง 🍲<br>
+            3️⃣ ค่ารีเทนเนอร์ 🦷<br>
+            4️⃣ เงินสด 2,000 บาท 💰<br>
+            5️⃣ ชุดใส่ไปเที่ยว ไม่เกิน 1,550 บาท 👗
+            </div>`;
+          };
+
+          document.querySelectorAll('.envelope').forEach(e => e.classList.add('disabled'));
+        };
+
+        envelopesDiv.appendChild(div);
+      });
+    }
+  </script></body>
+</html>
